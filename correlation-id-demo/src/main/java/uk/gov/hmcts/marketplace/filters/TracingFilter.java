@@ -23,8 +23,6 @@ import java.net.URI;
 @AllArgsConstructor
 public class TracingFilter extends OncePerRequestFilter {
 
-    public static final String CORRELATION_ID_KEY = "X-Correlation-Id";
-
     private final UUIDService uuidService;
 
     @SneakyThrows
@@ -35,25 +33,34 @@ public class TracingFilter extends OncePerRequestFilter {
     }
 
     @Override
+    protected boolean shouldNotFilterErrorDispatch() {
+        return false;
+    }
+
+    @Override
     protected void doFilterInternal(@Nonnull final HttpServletRequest request,
                                     @Nonnull final HttpServletResponse response,
                                     @Nonnull final FilterChain filterChain) throws ServletException, IOException {
         try {
             final String correlationId = resolveCorrelationId(request);
-            MDC.put(CORRELATION_ID_KEY, correlationId);
-            response.setHeader(CORRELATION_ID_KEY, correlationId);
+            request.setAttribute(CorrelationId.HEADER, correlationId);
+            MDC.put(CorrelationId.HEADER, correlationId);
+            response.setHeader(CorrelationId.HEADER, correlationId);
             filterChain.doFilter(request, response);
         } finally {
-            MDC.remove(CORRELATION_ID_KEY);
+            MDC.remove(CorrelationId.HEADER);
         }
     }
 
     private String resolveCorrelationId(final HttpServletRequest request) {
-        final String header = request.getHeader(CORRELATION_ID_KEY);
-        if (header == null) {
-            log.info("No X-Correlation-Id header — generating one");
-            return uuidService.randomString();
+        final Object alreadyResolved = request.getAttribute(CorrelationId.HEADER);
+        String correlationId = alreadyResolved instanceof String resolved
+                ? resolved
+                : request.getHeader(CorrelationId.HEADER);
+        if (!CorrelationId.isValid(correlationId)) {
+            correlationId = uuidService.randomString();
+            log.info("No usable X-Correlation-Id header. Generated correlationId:{}", correlationId);
         }
-        return header;
+        return correlationId;
     }
 }
