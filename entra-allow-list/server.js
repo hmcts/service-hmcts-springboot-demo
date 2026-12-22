@@ -9,5 +9,7 @@ try {
   process.exit(1)
 }
 
-buildApp(config).listen(config.port, () =>
-  console.log(`entra-allow-list listening on port ${config.port}`))
+buildApp(config).listen(config.port, () => {
+  console.log(`entra-allow-list listening on port ${config.port}`)
+  console.log(`Allowed domains: ${config.domains.join(', ')}`)
+})
