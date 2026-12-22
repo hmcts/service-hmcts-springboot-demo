@@ -54,6 +54,11 @@ entra-app-registration-demo
 Registers an Entra application through Microsoft Graph and returns a Client ID and Client Secret for a subscriber.
 Three Graph calls, with the retry the real directory needs. The backend half of what entra-node-login-demo starts.
 
+entra-allow-list
+Stops people registering in Entra External ID unless their email domain is on an allow-list. The endpoint Entra calls
+during sign-up, including how to check that the caller really is Entra. Node, so it can be ported to web-api-marketplace.
+Runs on Render, because Entra has to reach it over the internet.
+
 
 ## Filters
 audit-filter
