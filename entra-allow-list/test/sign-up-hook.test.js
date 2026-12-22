@@ -99,6 +99,12 @@ test('sign_up_without_an_email_should_show_the_block_page', async () => {
   }
 })
 
+test('signed_in_page_should_be_open_to_anyone', async () => {
+  const response = await request(app).get('/signed-in').expect(200).expect('Content-Type', /html/)
+
+  assert.match(response.text, /Nobody has signed in/)
+})
+
 test('call_without_a_token_should_be_refused', async () => {
   await request(app).post(URL_PATH).send(event('ada@hmcts.net')).expect(401)
 })
