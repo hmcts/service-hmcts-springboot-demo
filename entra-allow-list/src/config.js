@@ -11,7 +11,7 @@ function readConfig (env) {
     throw new Error('Cannot start: ENTRA_AUDIENCE is not set. ' +
       'It is the client id of the app registration created with the Entra sign-up hook.')
   }
-  const domains = (env.ALLOW_LIST_DOMAINS ?? 'hmcts.net,justice.gov.uk')
+  const domains = (env.ALLOW_LIST_DOMAINS ?? 'scrumconnect.com,hmcts.net,justice.gov.uk')
     .split(',').map(domain => domain.trim().toLowerCase()).filter(Boolean)
   if (domains.length === 0) throw new Error('Cannot start: ALLOW_LIST_DOMAINS is empty.')
 
