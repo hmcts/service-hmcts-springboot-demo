@@ -50,6 +50,10 @@ Not yet done against sbox. These steps are from Microsoft's guide.
 2. In Render, set `ENTRA_AUDIENCE` to that app registration's client id.
 3. Under **User flows**, add the extension at **Before collecting information from the user**.
 
+Give the test app the redirect URI `https://<render-host>/signed-in` (platform **Web**, **ID tokens** ticked). It
+welcomes whoever just signed up by name and shows what Entra says about them. The sign-in link needs
+`scope=openid profile email`, or Entra leaves the name out. The browser reads the token itself, so it never reaches Render.
+
 Use a separate user flow and test app for step 3. The `web-api-marketplace` flow is shared by everyone
 signing up in sbox.
 
