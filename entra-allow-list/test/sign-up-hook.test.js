@@ -2,6 +2,7 @@
 const { before, after, test } = require('node:test')
 const assert = require('node:assert/strict')
 const http = require('node:http')
+const { format } = require('node:util')
 const request = require('supertest')
 const { SignJWT, exportJWK, generateKeyPair } = require('jose')
 const { buildApp } = require('../src/app')
@@ -57,6 +58,38 @@ test('sign_up_from_any_other_domain_should_show_the_block_page', async () => {
       }]
     }
   })
+})
+
+test('email_should_be_found_under_either_name_entra_uses_for_it', async () => {
+  const body = event('ada@hmcts.net')
+  body.data.userSignUpInfo.identities[0].signInType = 'emailAddress'
+
+  const response = await send(body, await token()).expect(200)
+
+  assert.match(response.text, /continueWithDefaultBehavior/)
+})
+
+test('blocked_sign_up_should_log_the_domain_but_not_the_address', async t => {
+  const log = t.mock.method(console, 'log', () => {})
+
+  await signUp('ada@example.com', await token()).expect(200)
+
+  const line = format(...log.mock.calls[0].arguments)
+  assert.equal(line, 'Sign-up blocked: domain "example.com"')
+})
+
+test('sign_up_without_an_email_should_log_what_entra_sent_instead', async t => {
+  const log = t.mock.method(console, 'log', () => {})
+  const body = event('ada@example.com')
+  body.data.userSignUpInfo = {
+    attributes: { displayName: { value: 'Ada' } },
+    identities: [{ signInType: 'federated', issuerAssignedId: 'ada@example.com' }]
+  }
+
+  await send(body, await token()).expect(200)
+
+  const line = format(...log.mock.calls[0].arguments)
+  assert.equal(line, 'Sign-up blocked: no email found, identity types ["federated"], attributes ["displayName"]')
 })
 
 test('sign_up_without_an_email_should_show_the_block_page', async () => {
