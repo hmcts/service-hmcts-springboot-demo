@@ -1,6 +1,7 @@
 const SANDBOX = {
   issuer: 'https://d44f885c-4fac-47bf-afde-d7d861ec4d7b.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/v2.0',
-  jwksUri: 'https://hmctsextsbox.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/discovery/v2.0/keys'
+  jwksUri: 'https://hmctsextsbox.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/discovery/v2.0/keys',
+  signOutUrl: 'https://hmctsextsbox.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/oauth2/v2.0/logout'
 }
 
 // Microsoft's own app, the same in every tenant, which Entra calls sign-up hooks as.
@@ -21,6 +22,7 @@ function readConfig (env) {
     audience: env.ENTRA_AUDIENCE,
     issuer: env.ENTRA_ISSUER || SANDBOX.issuer,
     jwksUri: env.ENTRA_JWKS_URI || SANDBOX.jwksUri,
+    signOutUrl: env.ENTRA_SIGN_OUT_URL || SANDBOX.signOutUrl,
     callerAppId: env.ENTRA_CALLER_APP_ID || ENTRA_CALLER_APP_ID
   }
 }

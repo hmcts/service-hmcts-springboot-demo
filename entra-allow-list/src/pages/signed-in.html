@@ -10,12 +10,15 @@ h1{font-size:1.5rem}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.5rem}
 dt{font-weight:600}
 dd{margin:0;overflow-wrap:anywhere}
+.button{display:inline-block;background:#00703c;color:#fff;padding:.6rem 1.2rem;border-radius:3px;text-decoration:none}
+[hidden]{display:none}
 </style>
 </head>
 <body>
 <h1 id="heading">Nobody has signed in</h1>
 <p id="message">Entra sends people here after they sign up or sign in.</p>
 <dl id="claims"></dl>
+<a id="sign-out" class="button" href="/sign-out" hidden>Sign out</a>
 <script>
 // Entra puts its answer after the # in the address, which the browser never sends to the server.
 const answer = new URLSearchParams(location.hash.slice(1))
@@ -28,6 +31,7 @@ if (answer.has('error')) {
     const claims = claimsFrom(answer.get('id_token'))
     show(`Welcome to your application ${claims.name ?? ''}`.trim(), 'This is what Entra says about you. It is shown in your browser only, and not verified.')
     list(claims)
+    document.getElementById('sign-out').hidden = false
   } catch {
     show('That token could not be read', 'Start again from the sign-up link.')
   }
