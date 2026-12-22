@@ -105,6 +105,16 @@ test('signed_in_page_should_be_open_to_anyone', async () => {
   assert.match(response.text, /Nobody has signed in/)
 })
 
+test('signing_out_should_end_the_entra_session_and_come_back_to_the_page', async () => {
+  const response = await request(app).get('/sign-out')
+    .set('Host', 'demo.onrender.com').set('X-Forwarded-Proto', 'https').expect(302)
+
+  const sentTo = new URL(response.headers.location)
+  assert.equal(sentTo.origin + sentTo.pathname,
+    'https://hmctsextsbox.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/oauth2/v2.0/logout')
+  assert.equal(sentTo.searchParams.get('post_logout_redirect_uri'), 'https://demo.onrender.com/signed-in')
+})
+
 test('call_without_a_token_should_be_refused', async () => {
   await request(app).post(URL_PATH).send(event('ada@hmcts.net')).expect(401)
 })

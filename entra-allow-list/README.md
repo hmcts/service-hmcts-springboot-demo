@@ -53,6 +53,7 @@ Not yet done against sbox. These steps are from Microsoft's guide.
 Give the test app the redirect URI `https://<render-host>/signed-in` (platform **Web**, **ID tokens** ticked). It
 welcomes whoever just signed up by name and shows what Entra says about them. The sign-in link needs
 `scope=openid profile email`, or Entra leaves the name out. The browser reads the token itself, so it never reaches Render.
+Its **Sign out** button ends the Entra session.
 
 Use a separate user flow and test app for step 3. The `web-api-marketplace` flow is shared by everyone
 signing up in sbox.
@@ -108,7 +109,7 @@ In another terminal with the same two exports:
 |---|---|
 | `ENTRA_AUDIENCE` | *required* |
 | `ALLOW_LIST_DOMAINS` | `hmcts.net,justice.gov.uk` |
-| `ENTRA_ISSUER`, `ENTRA_JWKS_URI` | the `hmctsextsbox` tenant |
+| `ENTRA_ISSUER`, `ENTRA_JWKS_URI`, `ENTRA_SIGN_OUT_URL` | the `hmctsextsbox` tenant |
 | `ENTRA_CALLER_APP_ID` | Microsoft's sign-up hook caller |
 | `PORT` | `3200`, or whatever Render sets |
 
