@@ -66,8 +66,8 @@ This is what people sign in to. It is a separate app registration from the hook'
    not work with native authentication.
 3. **API permissions**: `User.Read` is already there and is all it needs. Click **Grant admin consent for
    hmctsextsbox**, and check the status turns green.
-4. Copy the **Application (client) ID** from **Overview**. It is the `<test-app-client-id>` in the sign-up link in
-   step 4.
+4. Copy the **Application (client) ID** from **Overview**. It goes in `ENTRA_LOGIN_CLIENT_ID` on Render, in
+   step 2.
 
 #### The test user flow
 
@@ -100,6 +100,7 @@ the internet, so it needs a public HTTPS address. Create a **web service** from 
 | Start command | `npm start` |
 | Health check path | `/health` |
 | Environment variable `ENTRA_AUDIENCE` | the client id of the hook's app registration |
+| Environment variable `ENTRA_LOGIN_CLIENT_ID` | the client id of the test app. Defaults to the sandbox `amp-allow-list-test-app` |
 
 Leave `ENTRA_CALLER_APP_ID` unset, so only Entra is let in. There are no secrets to set.
 
@@ -122,11 +123,7 @@ The whole domain has to match: `hmcts.net` lets in neither `sub.hmcts.net` nor `
 
 ### 4. Sign up from an accepted domain
 
-Open this in a private window and choose **No account? Create one**:
-
-```
-https://hmctsextsbox.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/oauth2/v2.0/authorize?client_id=<test-app-client-id>&nonce=allowlisttest&redirect_uri=https%3A%2F%2F<render-host>%2Fsigned-in&scope=openid%20profile%20email&response_type=id_token&prompt=login
-```
+Open `https://<render-host>/` in a private window, click **Log in**, and choose **No account? Create one**.
 
 Enter the emailed code and a name, and Entra redirects to this app's `/signed-in` page: **"Welcome to your
 application [name]"**. The browser reads the token itself, so it never reaches Render. **Sign out** ends the Entra
@@ -141,7 +138,7 @@ public address.
 
 ### 5. Sign up from any other domain
 
-Same link, with an address that is not on the list. After the emailed code, Entra shows our message and creates no
+Do the same with an address that is not on the list. After the emailed code, Entra shows our message and creates no
 account:
 
 ![Registration is not available. You need an email address from an approved organisation to register.](docs/registration-not-available.png)

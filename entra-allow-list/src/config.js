@@ -1,6 +1,8 @@
 const SANDBOX = {
   issuer: 'https://d44f885c-4fac-47bf-afde-d7d861ec4d7b.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/v2.0',
   jwksUri: 'https://hmctsextsbox.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/discovery/v2.0/keys',
+  loginUrl: 'https://hmctsextsbox.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/oauth2/v2.0/authorize',
+  loginClientId: '289cc9e3-94df-490b-8536-b0715d5bd6dd',
   signOutUrl: 'https://hmctsextsbox.ciamlogin.com/d44f885c-4fac-47bf-afde-d7d861ec4d7b/oauth2/v2.0/logout'
 }
 
@@ -22,6 +24,8 @@ function readConfig (env) {
     audience: env.ENTRA_AUDIENCE,
     issuer: env.ENTRA_ISSUER || SANDBOX.issuer,
     jwksUri: env.ENTRA_JWKS_URI || SANDBOX.jwksUri,
+    loginUrl: env.ENTRA_LOGIN_URL || SANDBOX.loginUrl,
+    loginClientId: env.ENTRA_LOGIN_CLIENT_ID || SANDBOX.loginClientId,
     signOutUrl: env.ENTRA_SIGN_OUT_URL || SANDBOX.signOutUrl,
     callerAppId: env.ENTRA_CALLER_APP_ID || ENTRA_CALLER_APP_ID
   }
